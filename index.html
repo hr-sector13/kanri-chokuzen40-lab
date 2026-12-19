@@ -45,6 +45,7 @@ html[data-theme="dark"] .next-btn,html[data-theme="dark"] .pager button.next,
 html[data-theme="dark"] .zoom-btn,html[data-theme="dark"] .empty button,
 html[data-theme="dark"] .reveal,html[data-theme="dark"] .toggle.on{background:var(--navy2)}
 html[data-theme="dark"] .pager button.next{border-color:var(--navy2)}
+html[data-theme="dark"] .pager button.next .pager-kicker{color:var(--gold)}
 html[data-theme="dark"] .checks button.on,html[data-theme="dark"] .latest-check.on{color:#0a2415}
 html[data-theme="dark"] .cheat-card h2{color:var(--gold-bright)}
 html[data-theme="dark"] .tile,html[data-theme="dark"] .rowcard,
@@ -196,8 +197,11 @@ section.block>h2 .newmark{background:rgba(255,255,255,.25)}
 .trapbox{margin-top:26px;border:2px solid var(--trap-line);background:var(--wrong-bg);border-radius:16px;padding:14px}
 .trapbox-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .trapbox-head h2{flex:1;margin:0;font-size:17px;color:var(--wrong);font-family:inherit;font-weight:800}
-.toggle{display:inline-flex;align-items:center;gap:6px;min-height:44px;border-radius:10px;padding:0 14px;font-weight:700;
-  background:var(--paper);border:1px solid var(--line)}
+/* 核心を隠して即答トグル：見た目高さ38px＋擬似要素でタップ領域44px相当（色分けは既存維持） */
+.toggle{position:relative;display:inline-flex;align-items:center;gap:6px;height:38px;min-height:38px;border-radius:10px;padding:0 12px;font-weight:700;font-size:13.5px;
+  background:var(--paper);border:1px solid var(--line);
+  transition:background-color 150ms ease-out,border-color 150ms ease-out,color 150ms ease-out}
+.toggle::after{content:"";position:absolute;left:0;right:0;top:-3px;bottom:-3px}
 .toggle.on{background:var(--navy);color:var(--gold-bright);border-color:var(--navy)}
 ul.traps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
 li.trap{background:var(--paper);border-radius:12px;padding:14px;box-shadow:0 1px 3px rgba(11,45,57,.07)}
@@ -234,19 +238,20 @@ button.ans-box.ans-masked .lbl{margin-right:0}
   color:var(--dim);font-weight:800;font-size:14px;
   transition:background-color 150ms ease-out,border-color 150ms ease-out,color 150ms ease-out}
 .checks button.on{background:var(--right);border-color:var(--right);color:#fff}
-/* prev/next */
-.pager{display:flex;gap:10px;margin-top:24px}
-.pager button{flex:1;min-height:52px;border-radius:12px;padding:8px 12px;font-weight:700;font-size:13.5px;line-height:1.45;
-  background:var(--paper);border:1px solid var(--line);text-align:left}
-.pager button.next{background:var(--navy);color:#fff;border-color:var(--navy);text-align:right}
-.pager .sp{flex:1}
-@media(max-width:560px){
-  .pager{flex-direction:column}
-  .pager button{width:100%;font-size:14.5px;padding:10px 14px}
-  .pager button.next{text-align:left}
-  .pager .sp{display:none}
-}
-.cross-note{text-align:center;font-size:12px;font-weight:700;color:var(--dim);margin-top:16px;line-height:1.7}
+/* prev/next：均等2カラムカード型（1行目補助ラベル＋2行目タイトル2行省略） */
+.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch;margin-top:24px}
+.pager button{display:flex;flex-direction:column;justify-content:center;gap:4px;width:100%;min-width:0;min-height:56px;
+  border-radius:12px;padding:10px 12px;background:var(--paper);border:1px solid var(--line);text-align:left;color:var(--ink);
+  transition:background-color 150ms ease-out,border-color 150ms ease-out}
+.pager button.next{background:var(--navy);color:#fff;border-color:var(--navy);text-align:right;align-items:flex-end}
+.pager button:active{border-color:var(--gold)}
+.pager .pager-kicker{display:block;max-width:100%;font-size:11.5px;font-weight:700;line-height:1.35;color:var(--dim);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pager button.next .pager-kicker{color:var(--gold-bright)}
+.pager .pager-title{display:-webkit-box;width:100%;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;
+  overflow:hidden;font-size:13.5px;font-weight:700;line-height:1.4;word-break:normal;overflow-wrap:anywhere}
+.pager .sp{display:block;min-width:0}
+.cross-note{text-align:center;font-size:12px;font-weight:700;color:var(--dim);margin-top:20px;line-height:1.7}
 /* figures */
 figure.fig{margin:18px 0 0;background:var(--plate);border:1px solid var(--line);border-radius:14px;padding:16px 14px;box-shadow:0 1px 3px rgba(11,45,57,.06)}
 figure.fig[data-fig-id]{scroll-margin-top:calc(var(--sticky-top,62px) + var(--toc-h,60px) + 12px)}
@@ -433,7 +438,17 @@ html[data-theme="dark"] .fig-chip.active{background:var(--navy2);color:#fff;bord
   background:var(--navy);color:#fff;font-weight:700;border-radius:12px;font-size:15.5px}
 /* cheat */
 .cheat-bg{background:var(--navy);min-height:70vh;padding-bottom:24px}
+/* 当日チートシート：ヘッダー直下の2分割スティッキー切替バー */
+.cheat-tabs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:8px 12px;
+  background:var(--navy);border-bottom:1px solid rgba(194,163,85,.4)}
+.cheat-tab{min-height:44px;padding:0 10px;border-radius:10px;font-size:13.5px;font-weight:800;white-space:nowrap;
+  background:rgba(255,255,255,.08);border:1px solid rgba(194,163,85,.35);color:#d9e6ea;
+  transition:background-color 150ms ease-out,border-color 150ms ease-out,color 150ms ease-out}
+.cheat-tab.active{background:var(--gold-bright);border-color:var(--gold-bright);color:var(--navy)}
+html[data-theme="dark"] .cheat-tab{background:rgba(255,255,255,.06);border-color:rgba(217,185,106,.35);color:#d9e6ea}
+html[data-theme="dark"] .cheat-tab.active{background:var(--gold);border-color:var(--gold);color:#081426}
 .cheat-card{background:var(--paper);border-radius:16px;padding:16px;margin-top:16px;color:var(--ink)}
+.cheat-card[data-cheat-id]{scroll-margin-top:calc(var(--sticky-top,62px) + var(--cheat-bar-h,61px) + 12px)}
 .cheat-card h2{margin:0;font-size:17px;color:var(--navy);border-bottom:2px solid var(--gold-bright);padding-bottom:9px;font-family:inherit;font-weight:800}
 .cheat-card ul{list-style:none;margin:6px 0 0;padding:0}
 .cheat-card li{display:flex;gap:11px;font-size:15px;line-height:1.8;padding:9px 0;border-bottom:1px dashed var(--line)}
@@ -469,7 +484,7 @@ nav.bottom button.active::before{opacity:1}
 .zoom-hint{text-align:center;color:#b9c6d6;font-size:12px;padding:0 12px 10px;margin:0;background:#051218}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){
-  .bar>i,.ans-box,.reveal,.hide-again,.checks button,.filters button,.subj-select,.fig-chip,nav.bottom button,nav.bottom button::before{transition:none!important}
+  .bar>i,.toggle,.pager button,.ans-box,.reveal,.hide-again,.checks button,.filters button,.subj-select,.fig-chip,.cheat-tab,nav.bottom button,nav.bottom button::before{transition:none!important}
 }
 </style>
 <style id="install-style">
@@ -1117,8 +1132,8 @@ function pageHTML(pno){
     +page.sections.map(function(sec){return sectionHTML(sec,c);}).join("")
     +trapBoxHTML(traps)
     +'<div class="pager">'
-    +(prev?'<button type="button" data-page="'+prev.pno+'">‹ P'+prev.pno+" "+esc(prev.title)+"</button>":'<span class="sp"></span>')
-    +(next?'<button type="button" class="next" data-page="'+next.pno+'">P'+next.pno+" "+esc(next.title)+" ›</button>":'<span class="sp"></span>')
+    +(prev?'<button type="button" data-page="'+prev.pno+'"><span class="pager-kicker">‹ 前のページ（P'+prev.pno+'）</span><span class="pager-title">'+esc(prev.title)+"</span></button>":'<span class="sp" aria-hidden="true"></span>')
+    +(next?'<button type="button" class="next" data-page="'+next.pno+'"><span class="pager-kicker">次のページ（P'+next.pno+'）›</span><span class="pager-title">'+esc(next.title)+"</span></button>":'<span class="sp" aria-hidden="true"></span>')
     +"</div>"
     +(page.crosslink?'<p class="cross-note">'+rich(page.crosslink)+"（模試アプリで該当問題を解いて確認）</p>":"")
     +"</div>";
@@ -1195,15 +1210,19 @@ function cheatHTML(){
   var page=pageByNo(40);
   var am=page&&page.sections[0]?page.sections[0].rows:[];
   var pm=page&&page.sections[1]?page.sections[1].rows:[];
-  function card(title,rows,ic){
-    return '<section class="cheat-card"><h2>'+ic+" "+esc(title)+"</h2><ul>"
+  function card(id,title,rows,ic){
+    return '<section class="cheat-card" id="cheat-sec-'+id+'" data-cheat-id="'+id+'"><h2>'+ic+" "+esc(title)+"</h2><ul>"
       +rows.map(function(r,i){return "<li>"+'<span class="no">'+(i+1)+"</span><span>"+rich(r[0]||"")+"</span></li>";}).join("")
       +"</ul></section>";
   }
+  var tabs='<nav class="sticky-bar cheat-tabs" id="cheatTabs" aria-label="試験当日チートシート切替">'
+    +'<button type="button" class="cheat-tab active" data-cheat-jump="am" aria-current="true">午前開始前15分</button>'
+    +'<button type="button" class="cheat-tab" data-cheat-jump="pm">昼休み30分</button></nav>';
   return '<div class="cheat-bg">'+backBarHTML("試験当日チートシート","P40・午前開始前15分／昼休み30分")
+    +tabs
     +'<div class="wrap" style="padding-top:0">'
-    +card("午前開始前15分（数値の最終確認）",am,"☀")
-    +card("昼休み30分（午後・応用力への切替）",pm,"◎")
+    +card("am","午前開始前15分（数値の最終確認）",am,"☀")
+    +card("pm","昼休み30分（午後・応用力への切替）",pm,"◎")
     +'<button type="button" class="cheat-gold" data-page="35">症例の読み方5軸・タイム配分（P35） ›</button>'
     +'<p class="cheat-foot">管理栄養士 直前対策 完全攻略40　40 / 40</p></div></div>';
 }
@@ -1215,6 +1234,7 @@ var NAV=[
   {label:"当日",ic:"☀",kind:"cheat"}
 ];
 var figObserver=null,figJumpLockUntil=0;
+var cheatScrollHandler=null,cheatScrollRaf=0,cheatJumpLockUntil=0;
 function reducedMotion(){
   try{return window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){return false;}
 }
@@ -1222,8 +1242,54 @@ function syncStickyMetrics(){
   var root=document.documentElement;
   var bb=document.querySelector(".backbar");
   var toc=document.getElementById("figToc");
+  var ctabs=document.getElementById("cheatTabs");
   root.style.setProperty("--sticky-top",(bb?Math.ceil(bb.getBoundingClientRect().height):62)+"px");
   root.style.setProperty("--toc-h",(toc?Math.ceil(toc.getBoundingClientRect().height):60)+"px");
+  root.style.setProperty("--cheat-bar-h",(ctabs?Math.ceil(ctabs.getBoundingClientRect().height):61)+"px");
+}
+function setActiveCheatTab(id){
+  var tabs=document.getElementById("cheatTabs");
+  if(!tabs)return;
+  Array.prototype.forEach.call(tabs.querySelectorAll("[data-cheat-jump]"),function(btn){
+    var on=btn.getAttribute("data-cheat-jump")===id;
+    btn.classList.toggle("active",on);
+    if(on){btn.setAttribute("aria-current","true");}
+    else{btn.removeAttribute("aria-current");}
+  });
+}
+function updateActiveCheatTab(){
+  if(state.view.kind!=="cheat")return;
+  if(Date.now()<cheatJumpLockUntil)return;
+  var pm=document.getElementById("cheat-sec-pm");
+  if(!pm)return;
+  var y=window.scrollY||window.pageYOffset||0;
+  if(y<=8){setActiveCheatTab("am");return;}
+  var atBottom=(window.innerHeight+y)>=document.documentElement.scrollHeight-4;
+  if(atBottom){setActiveCheatTab("pm");return;}
+  var bb=document.querySelector(".backbar"),ctabs=document.getElementById("cheatTabs");
+  var threshold=(bb?Math.ceil(bb.getBoundingClientRect().height):62)
+    +(ctabs?Math.ceil(ctabs.getBoundingClientRect().height):61)+24;
+  setActiveCheatTab(pm.getBoundingClientRect().top<=threshold?"pm":"am");
+}
+function cleanupCheatScroll(){
+  if(cheatScrollHandler){
+    window.removeEventListener("scroll",cheatScrollHandler);
+    cheatScrollHandler=null;
+  }
+  if(cheatScrollRaf){cancelAnimationFrame(cheatScrollRaf);cheatScrollRaf=0;}
+}
+function setupCheatScroll(){
+  cleanupCheatScroll();
+  if(state.view.kind!=="cheat")return;
+  cheatScrollHandler=function(){
+    if(cheatScrollRaf)return;
+    cheatScrollRaf=requestAnimationFrame(function(){
+      cheatScrollRaf=0;
+      updateActiveCheatTab();
+    });
+  };
+  window.addEventListener("scroll",cheatScrollHandler,{passive:true});
+  updateActiveCheatTab();
 }
 function setActiveFigChip(id,scrollChip){
   var toc=document.getElementById("figToc");
@@ -1271,6 +1337,7 @@ function setupFigObserver(){
 }
 function render(scrollTop){
   if(figObserver){figObserver.disconnect();figObserver=null;}
+  cleanupCheatScroll();
   var v=state.view,html="";
   if(v.kind==="home")html=homeHTML();
   else if(v.kind==="subject")html=subjectHTML(v.subject);
@@ -1309,6 +1376,7 @@ function render(scrollTop){
     });
   }
   if(v.kind==="figures")setupFigObserver();
+  if(v.kind==="cheat")setupCheatScroll();
 }
 
 /* ---------- 拡大モーダル ---------- */
@@ -1422,7 +1490,7 @@ document.addEventListener("keydown",function(e){
 document.addEventListener("click",function(e){
   var el=e.target.closest("[data-theme-pref],[data-back],[data-go],[data-page],[data-subject],[data-check],[data-reveal],[data-hide],"
     +"[data-toggle-hide],[data-zoom],[data-filter],[data-random],[data-latest],[data-clear-search],"
-    +"[data-reset-ask],[data-fig-jump]");
+    +"[data-reset-ask],[data-fig-jump],[data-cheat-jump]");
   if(!el)return;
   if(el.hasAttribute("data-theme-pref")){setTheme(el.getAttribute("data-theme-pref"));return;}
   if(el.hasAttribute("data-back")){goBack();return;}
@@ -1457,10 +1525,23 @@ document.addEventListener("click",function(e){
     }
     return;
   }
+  if(el.hasAttribute("data-cheat-jump")){
+    var cid=el.getAttribute("data-cheat-jump");
+    var ctarget=document.getElementById("cheat-sec-"+cid);
+    if(ctarget){
+      syncStickyMetrics();
+      cheatJumpLockUntil=Date.now()+450;
+      setActiveCheatTab(cid);
+      try{ctarget.scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"start"});}
+      catch(err){ctarget.scrollIntoView(true);}
+    }
+    return;
+  }
 });
 window.addEventListener("resize",function(){
   syncStickyMetrics();
   if(state.view.kind==="figures")setupFigObserver();
+  if(state.view.kind==="cheat")updateActiveCheatTab();
 },{passive:true});
 try{history.replaceState({navIdx:0},"");}catch(e){}
 render(true);
