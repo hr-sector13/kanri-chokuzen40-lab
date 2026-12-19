@@ -27,10 +27,14 @@ html[data-theme="dark"]{
   --paper:#0E2038; --bg:#060D18; --ink:#e9f1f4; --dim:#a9bec8; --line:#274B73;
   --navy:#081426; --navy2:#1D4E79; --gold:#d9b96a; --cream:#2a2a1e;
   --wrong:#ffa08f; --wrong-bg:#3b201c; --trap-line:#7c4239;
-  --right:#7fd79b; --right-bg:#173a26; --core-bg:#5c4c14; --new-bg:#6e5a17; --num:#ffa08f;
+  --right:#7fd79b; --right-bg:#173a26; --core-bg:#4a3b10; --new-bg:#554312; --num:#ffa08f;
   --surface2:#123058; --plate:#f4efe4;
   color-scheme:dark;
 }
+/* ダークテーマ：黄色マーカー内・見出し帯内の数値赤字が潰れないよう調整 */
+html[data-theme="dark"] .core{box-shadow:inset 0 0 0 1px rgba(217,185,106,.28)}
+html[data-theme="dark"] .core .num,html[data-theme="dark"] .newmark .num{color:#ffc4b8}
+html[data-theme="dark"] section.block>h2 .num{color:#fff}
 /* 図解は本の図版のように明るい地のまま（色分けを保つ） */
 html[data-theme="dark"] figure.fig,html[data-theme="dark"] .zoom-sheet{
   --paper:#ffffff; --ink:#1a2429; --dim:#5c6b73; --line:#d3dde1; --navy:#0D213F;
@@ -51,7 +55,7 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
   font-variant-numeric:tabular-nums;
-  padding-bottom:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+  padding-bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:40px;padding:0}
 h1,h2,.serif{font-family:"Hiragino Mincho ProN","YuMincho","Noto Serif JP",serif}
 main{max-width:780px;margin:0 auto}
@@ -199,19 +203,37 @@ ul.traps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
 li.trap{background:var(--paper);border-radius:12px;padding:14px;box-shadow:0 1px 3px rgba(11,45,57,.07)}
 .trap .src{font-size:12px;font-weight:800;margin-bottom:6px}
 .trap .src .dim{color:var(--dim);font-weight:400;margin-left:6px}
-.trap-flex{display:flex;gap:12px;align-items:flex-start}
-.trap-body{flex:1;min-width:0;font-size:15px;line-height:1.75}
+/* 即答テスト問題カード最上部：連番＋出典バッジ1行表示 */
+.trap-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;font-size:11.5px;line-height:1.4;white-space:nowrap}
+.trap-no{flex:none;font-weight:800;color:var(--dim)}
+.trap-badge{font-weight:800;border:1px solid var(--line);border-radius:99px;padding:1px 8px;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.src-title{font-size:12px;color:var(--dim);margin-bottom:6px;line-height:1.5}
+.trap-flex{display:flex;flex-direction:column;gap:0}
+.trap-body{width:100%;min-width:0;font-size:15px;line-height:1.75}
 .xmark{display:inline-flex;width:21px;height:21px;align-items:center;justify-content:center;border:2px solid var(--wrong);
   border-radius:99px;color:var(--wrong);font-size:12px;font-weight:800;vertical-align:-4px;margin-right:6px}
-.ans{margin-top:7px}
+/* 核心表示エリア（独立したmin-height 48pxタップ領域＋開時トグル下端右固定） */
+.ans{margin-top:10px}
+.ans-box{width:100%;min-height:48px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;
+  padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;text-align:left;
+  transition:background-color 150ms ease-out,border-color 150ms ease-out}
+button.ans-box.ans-masked{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px;cursor:pointer}
+button.ans-box.ans-masked:active{border-color:var(--gold)}
+.ans-content{line-height:1.75}
+.ans-foot{display:flex;justify-content:flex-end}
 .ans .lbl{background:var(--right-bg);color:var(--right);font-weight:800;border-radius:5px;padding:1px 7px;margin-right:6px;white-space:nowrap}
-.reveal{background:var(--navy);color:var(--gold-bright);font-weight:800;border-radius:8px;padding:0 14px;min-height:40px}
-.hide-again{color:var(--dim);font-weight:700;text-decoration:underline;padding:0 8px;min-height:36px}
-.checks{display:flex;flex:none;gap:5px}
-.checks button{width:40px;height:44px;border:2px solid var(--trap-line);border-radius:9px;background:var(--paper);
-  color:var(--dim);font-weight:800;font-size:14px}
+button.ans-box.ans-masked .lbl{margin-right:0}
+.reveal{display:inline-flex;align-items:center;background:var(--navy);color:var(--gold-bright);font-weight:800;border-radius:8px;
+  padding:5px 12px;min-height:32px;font-size:14px;transition:background-color 150ms ease-out}
+.hide-again{display:inline-flex;align-items:center;color:var(--dim);font-weight:700;text-decoration:underline;text-underline-offset:3px;
+  padding:0 12px;min-height:44px;border-radius:8px;transition:background-color 150ms ease-out,color 150ms ease-out}
+.hide-again:active{background:var(--line);color:var(--ink)}
+/* 3周チェックマス：44×44px・間隔12px・核心エリアとの間に余白＋薄い区切り線 */
+.checks{display:flex;flex:none;justify-content:flex-end;gap:12px;width:100%;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.checks button{width:44px;height:44px;border:2px solid var(--trap-line);border-radius:9px;background:var(--paper);
+  color:var(--dim);font-weight:800;font-size:14px;
+  transition:background-color 150ms ease-out,border-color 150ms ease-out,color 150ms ease-out}
 .checks button.on{background:var(--right);border-color:var(--right);color:#fff}
-@media(max-width:420px){.trap-flex{flex-direction:column}.checks{align-self:flex-end}}
 /* prev/next */
 .pager{display:flex;gap:10px;margin-top:24px}
 .pager button{flex:1;min-height:52px;border-radius:12px;padding:8px 12px;font-weight:700;font-size:13.5px;line-height:1.45;
@@ -227,6 +249,7 @@ li.trap{background:var(--paper);border-radius:12px;padding:14px;box-shadow:0 1px
 .cross-note{text-align:center;font-size:12px;font-weight:700;color:var(--dim);margin-top:16px;line-height:1.7}
 /* figures */
 figure.fig{margin:18px 0 0;background:var(--plate);border:1px solid var(--line);border-radius:14px;padding:16px 14px;box-shadow:0 1px 3px rgba(11,45,57,.06)}
+figure.fig[data-fig-id]{scroll-margin-top:calc(var(--sticky-top,62px) + var(--toc-h,60px) + 12px)}
 figure.fig figcaption{font-weight:800;font-size:15.5px;line-height:1.55;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
 figure.fig .where{background:#00838f;color:#fff;font-size:12px;border-radius:5px;padding:2px 8px;white-space:nowrap;flex:none}
 figure.fig img{width:100%;display:block;background:#fff;border:1px solid var(--line);border-radius:8px}
@@ -356,15 +379,35 @@ figure.fig img[data-zoom]{cursor:zoom-in}
 .ncp-step .grow>span{font-size:13px;color:var(--dim);line-height:1.7;display:block}
 .ncp-arrow{text-align:center;font-size:17px;font-weight:800;color:var(--navy);line-height:1.45}
 .ncp-loop{margin-top:12px;background:var(--surface2);border-radius:9px;padding:11px 14px;font-size:14px;line-height:1.85;text-align:center}
+/* sticky control bars (即答テスト・重要図解目次) */
+.sticky-bar{position:sticky;top:var(--sticky-top,62px);z-index:25;background:var(--bg);border-bottom:1px solid var(--line)}
+.test-bar{padding:8px 12px}
 /* test filters */
-.filters{display:flex;flex-wrap:wrap;gap:8px}
-.filters button{min-height:44px;border-radius:99px;padding:0 18px;font-weight:700;background:var(--paper);border:1px solid var(--line)}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.filters button{min-height:44px;border-radius:99px;padding:0 14px;font-weight:700;font-size:13px;white-space:nowrap;
+  background:var(--paper);border:1px solid var(--line);
+  transition:background-color 150ms ease-out,border-color 150ms ease-out,color 150ms ease-out}
 @media(max-width:560px){
-  .filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .filters button{padding:0 8px}
+  .filters{flex-wrap:nowrap;gap:5px}
+  .filters button{flex:1 1 auto;padding:0 6px;font-size:12px}
 }
 .filters button.on{background:var(--navy);color:var(--gold-bright);border-color:var(--navy)}
+html[data-theme="dark"] .filters button.on{background:var(--navy2);border-color:var(--gold)}
 .filters button.rand.on{background:var(--gold-bright);color:var(--navy);border-color:var(--gold-bright)}
+.test-subbar{display:flex;align-items:center;gap:8px;margin-top:8px}
+.subj-select{flex:1;min-width:0;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);
+  background:var(--paper);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;
+  transition:border-color 150ms ease-out}
+.subj-select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.test-count{flex:none;font-size:12px;font-weight:700;color:var(--dim);white-space:nowrap}
+/* 重要図解7点スティッキー目次チップ */
+.fig-toc{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:8px 12px}
+.fig-toc::-webkit-scrollbar{display:none}
+.fig-chip{flex:none;min-height:44px;padding:0 14px;border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap;
+  background:var(--paper);border:1px solid var(--line);color:var(--ink);
+  transition:background-color 150ms ease-out,border-color 150ms ease-out,color 150ms ease-out}
+.fig-chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+html[data-theme="dark"] .fig-chip.active{background:var(--navy2);color:#fff;border-color:var(--gold)}
 .lead{font-size:14px;line-height:1.8;color:var(--dim);margin:14px 0 0}
 .empty{margin-top:24px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px 18px;text-align:center}
 .empty b{font-size:17px}
@@ -405,10 +448,14 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--na
   border-top:1px solid rgba(194,163,85,.45);
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 nav.bottom .inner{max-width:780px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
-nav.bottom button{min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  font-size:11px;font-weight:700;color:#d9e6ea;padding:6px 0}
+nav.bottom button{position:relative;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-size:11px;font-weight:700;color:#d9e6ea;padding:6px 0;transition:color 150ms ease-out}
+nav.bottom button::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:42px;height:2.5px;border-radius:0 0 2px 2px;background:var(--gold-bright);opacity:0;
+  transition:opacity 150ms ease-out}
 nav.bottom button .ic{font-size:19px;line-height:1.15}
 nav.bottom button.active{color:var(--gold-bright)}
+nav.bottom button.active::before{opacity:1}
 /* zoom modal */
 .zoom{position:fixed;inset:0;z-index:80;background:#051218;display:flex;flex-direction:column}
 .zoom-head{display:flex;align-items:center;gap:8px;padding:10px 14px;color:#fff;background:#051218}
@@ -421,6 +468,9 @@ nav.bottom button.active{color:var(--gold-bright)}
 .zoom-sheet img{width:100%;display:block}
 .zoom-hint{text-align:center;color:#b9c6d6;font-size:12px;padding:0 12px 10px;margin:0;background:#051218}
 [hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){
+  .bar>i,.ans-box,.reveal,.hide-again,.checks button,.filters button,.subj-select,.fig-chip,nav.bottom button,nav.bottom button::before{transition:none!important}
+}
 </style>
 <style id="install-style">
 .install-bar{background:#0D213F;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;border-bottom:2px solid #c2a355}
@@ -594,7 +644,7 @@ function subjColor(s){return SUBJECT_COLORS[s]||"#0b2d39";}
 function pageByNo(n){for(var i=0;i<PAGES.length;i++)if(PAGES[i].pno===n)return PAGES[i];return null;}
 var ALL_TRAPS=[];
 PAGES.forEach(function(p){p.traps.forEach(function(text,i){
-  ALL_TRAPS.push({key:"trap-"+p.pno+"-"+i,pno:p.pno,subject:p.subject,title:p.title,text:text});});});
+  ALL_TRAPS.push({idx:ALL_TRAPS.length+1,key:"trap-"+p.pno+"-"+i,pno:p.pno,subject:p.subject,title:p.title,text:text});});});
 
 /* ---------- 進捗（この端末の中に保存） ---------- */
 var LS_KEY="kanri-chokuzen40-progress-v1";
@@ -795,6 +845,15 @@ var FIGURES=[
   {id:"fig1",name:"④栄養ケアプロセスの流れ図",where:"付録 P37",html:figNCP,
    cap:"栄養スクリーニング→栄養アセスメント→栄養診断→栄養介入→モニタリング・評価の循環。スクリーニングは診断ではない（P26）。"}
 ];
+var FIG_TOC=[
+  {id:"figA",label:"1.酸塩基"},
+  {id:"figB",label:"2.吸収ルート"},
+  {id:"figC",label:"3.温度帯"},
+  {id:"fig2",label:"4.代謝経路"},
+  {id:"fig4",label:"5.摂取基準"},
+  {id:"fig3",label:"6.CKD"},
+  {id:"fig1",label:"7.ケアプロセス"}
+];
 function figById(id){for(var i=0;i<FIGURES.length;i++)if(FIGURES[i].id===id)return FIGURES[i];return null;}
 function figBody(def){
   if(def.img)return '<img src="'+def.img+'" alt="'+esc(def.alt||def.name)+'" data-zoom="'+def.id+'" title="タップで拡大">';
@@ -802,7 +861,7 @@ function figBody(def){
 }
 function figureHTML(def,capOverride){
   var cap=capOverride||def.cap;
-  return '<figure class="fig"><figcaption>'+esc(def.name)+'<span class="where">'+esc(def.where)+"</span></figcaption>"
+  return '<figure class="fig" id="fig-card-'+def.id+'" data-fig-id="'+def.id+'"><figcaption>'+esc(def.name)+'<span class="where">'+esc(def.where)+"</span></figcaption>"
     +figBody(def)
     +(cap?'<p class="cap">'+rich(cap)+"</p>":"")
     +'<button type="button" class="zoom-btn" data-zoom="'+def.id+'">🔍 拡大して見る</button></figure>';
@@ -826,15 +885,24 @@ function trapHTML(t,hideCore,showSource){
   var core=paren>=0?ans.slice(0,paren):ans;
   var rest=paren>=0?ans.slice(paren):"";
   var masked=hideCore&&!revealed[t.key];
-  var ansHTML=masked
-    ? '<button type="button" class="reveal" data-reveal="'+t.key+'" aria-label="核心フレーズを表示">👁 隠れている核心を見る</button>'
-    : '<span class="core">'+rich(core)+"</span>"+rich(rest)
-      +(hideCore?'<button type="button" class="hide-again" data-hide="'+t.key+'" aria-label="核心フレーズを隠す">隠す</button>':"");
+  var c=subjColor(t.subject);
+  var noStr="#"+(t.idx<10?"0":"")+t.idx+" / "+ALL_TRAPS.length;
+  var srcHTML=showSource
+    ? '<div class="trap-head"><span class="trap-no">'+noStr+"</span>"
+      +'<span class="trap-badge" style="color:color-mix(in srgb,'+c+' 65%,var(--ink));border-color:color-mix(in srgb,'+c+' 35%,var(--line));background:color-mix(in srgb,'+c+' 10%,var(--paper))">P'+t.pno+" "+esc(t.subject)+"</span></div>"
+      +'<div class="src-title">'+esc(t.title)+"</div>"
+    : "";
+  var ansArea=masked
+    ? '<button type="button" class="ans ans-box ans-masked" data-reveal="'+t.key+'" aria-label="核心フレーズを表示">'
+      +'<span class="lbl">→ 正：</span><span class="reveal">👁 隠れている核心を見る</span></button>'
+    : '<div class="ans ans-box"><div class="ans-content"><span class="lbl">→ 正：</span>'
+      +'<span class="core">'+rich(core)+"</span>"+rich(rest)+"</div>"
+      +(hideCore?'<div class="ans-foot"><button type="button" class="hide-again" data-hide="'+t.key+'" aria-label="核心フレーズを隠す">隠す</button></div>':"")
+      +"</div>";
   return '<li class="trap">'
-    +(showSource?'<div class="src" style="color:color-mix(in srgb,'+subjColor(t.subject)+' 55%,var(--ink))">P'+t.pno+"　"+esc(t.subject)
-      +'<span class="dim">'+esc(t.title)+"</span></div>":"")
+    +srcHTML
     +'<div class="trap-flex"><div class="trap-body"><span class="xmark">×</span>'+rich(wrong)
-    +'<div class="ans"><span class="lbl">→ 正：</span>'+ansHTML+"</div></div>"
+    +ansArea+"</div>"
     +checkBoxesHTML(t.key,"P"+t.pno+"ひっかけ")+"</div></li>";
 }
 function trapBoxHTML(traps){
@@ -887,7 +955,7 @@ try{
 applyTheme();
 
 /* ---------- 状態 ---------- */
-var state={view:{kind:"home"},hideCore:false,query:"",filter:"todo",random:false,seed:1};
+var state={view:{kind:"home"},hideCore:false,query:"",filter:"todo",random:false,seed:1,testSubject:""};
 /* 戻る操作：前の画面・スクロール位置（押した項目の場所）へ戻る */
 var navStack=[{view:{kind:"home"},y:0}],navIdx=0;
 function sameView(a,b){return a.kind===b.kind&&a.pno===b.pno&&a.subject===b.subject;}
@@ -1058,11 +1126,18 @@ function pageHTML(pno){
 
 /* ---------- 図解・テスト・最新改定・当日 ---------- */
 function figuresHTML(){
+  var toc='<nav class="sticky-bar fig-toc" id="figToc" aria-label="重要図解の目次">'
+    +FIG_TOC.map(function(item,i){
+      return '<button type="button" class="fig-chip'+(i===0?" active":"")+'" data-fig-jump="'+item.id+'"'
+        +(i===0?' aria-current="true"':"")+">"+esc(item.label)+"</button>";
+    }).join("")+"</nav>";
   return backBarHTML("重要図解 7点","本文3点＋付録4点・タップでカラー拡大")
+    +toc
     +'<div class="wrap" style="padding-top:2px">'+FIGURES.map(function(d){return figureHTML(d);}).join("")+"</div>";
 }
 function testHTML(){
   var list=ALL_TRAPS.filter(function(t){
+    if(state.testSubject&&t.subject!==state.testSubject)return false;
     var c=checks(t.key);
     return state.filter==="all"?true:state.filter==="done"?c>=3:c<3;
   });
@@ -1078,12 +1153,19 @@ function testHTML(){
     return '<button type="button" data-filter="'+f[0]+'" aria-pressed="'+(state.filter===f[0])+'" class="'
       +(state.filter===f[0]?"on":"")+'">'+f[1]+"</button>";
   }).join("");
+  var subjOpts='<option value="">全科目（すべて）</option>'
+    +SUBJECTS.map(function(subj){
+      return '<option value="'+esc(subj)+'"'+(state.testSubject===subj?" selected":"")+">"+esc(subj)+"</option>";
+    }).join("");
   return backBarHTML("鉄板ひっかけ 即答テスト","全"+ALL_TRAPS.length+"件・完走"+done+"件／核心は隠れています")
-    +'<div class="wrap"><div class="filters">'+filters
+    +'<div class="sticky-bar test-bar"><div class="filters">'+filters
     +'<button type="button" class="rand'+(state.random?" on":"")+'" data-random aria-pressed="'+state.random+'">⇄ ランダム順</button></div>'
-    +'<p class="lead">×の文を読んで「正」を即答できたら、核心を開いて照合し、□にチェック。1周目は全行、2周目は空欄だけ、3周目は直前に高速で。</p>'
+    +'<div class="test-subbar"><select id="testSubjectSelect" class="subj-select" aria-label="科目ジャンプ">'+subjOpts+"</select>"
+    +'<span class="test-count">表示'+list.length+"件｜完走"+done+"/"+ALL_TRAPS.length+"</span></div></div>"
+    +'<div class="wrap" style="padding-top:10px">'
+    +'<p class="lead" style="margin-top:0">×の文を読んで「正」を即答できたら、核心を開いて照合し、□にチェック。1周目は全行、2周目は空欄だけ、3周目は直前に高速で。</p>'
     +(list.length===0
-      ? '<div class="empty"><b>'+(state.filter==="todo"?"全件3周完走。本番OK。":"該当するひっかけはありません。")
+      ? '<div class="empty"><b>'+(state.filter==="todo"&&!state.testSubject?"全件3周完走。本番OK。":"該当するひっかけはありません。")
         +"</b><p>最新改定14項目と境界値も最終確認を。</p>"
         +'<button type="button" data-go="latest">最新改定14項目へ</button></div>'
       : '<ul class="traps">'+list.map(function(t){return trapHTML(t,true,true);}).join("")+"</ul>")
@@ -1132,7 +1214,63 @@ var NAV=[
   {label:"最新改定",ic:"✦",kind:"latest"},{label:"図解7",ic:"▦",kind:"figures"},
   {label:"当日",ic:"☀",kind:"cheat"}
 ];
+var figObserver=null,figJumpLockUntil=0;
+function reducedMotion(){
+  try{return window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){return false;}
+}
+function syncStickyMetrics(){
+  var root=document.documentElement;
+  var bb=document.querySelector(".backbar");
+  var toc=document.getElementById("figToc");
+  root.style.setProperty("--sticky-top",(bb?Math.ceil(bb.getBoundingClientRect().height):62)+"px");
+  root.style.setProperty("--toc-h",(toc?Math.ceil(toc.getBoundingClientRect().height):60)+"px");
+}
+function setActiveFigChip(id,scrollChip){
+  var toc=document.getElementById("figToc");
+  if(!toc)return;
+  var activeChip=null;
+  Array.prototype.forEach.call(toc.querySelectorAll("[data-fig-jump]"),function(btn){
+    var on=btn.getAttribute("data-fig-jump")===id;
+    btn.classList.toggle("active",on);
+    if(on){btn.setAttribute("aria-current","true");activeChip=btn;}
+    else{btn.removeAttribute("aria-current");}
+  });
+  if(scrollChip&&activeChip){
+    var targetLeft=activeChip.offsetLeft-(toc.clientWidth-activeChip.offsetWidth)/2;
+    try{toc.scrollTo({left:Math.max(0,targetLeft),behavior:reducedMotion()?"auto":"smooth"});}
+    catch(e){toc.scrollLeft=Math.max(0,targetLeft);}
+  }
+}
+function setupFigObserver(){
+  if(figObserver){figObserver.disconnect();figObserver=null;}
+  if(state.view.kind!=="figures"||typeof IntersectionObserver==="undefined")return;
+  var figs=Array.prototype.slice.call(document.querySelectorAll("#app figure.fig[data-fig-id]"));
+  if(!figs.length)return;
+  var bb=document.querySelector(".backbar"),toc=document.getElementById("figToc");
+  var topOffset=(bb?Math.ceil(bb.getBoundingClientRect().height):62)
+    +(toc?Math.ceil(toc.getBoundingClientRect().height):60)+12;
+  var visible={};
+  figObserver=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      var fid=en.target.getAttribute("data-fig-id");
+      if(fid)visible[fid]=en.isIntersecting;
+    });
+    if(Date.now()<figJumpLockUntil)return;
+    var activeId=null;
+    for(var i=0;i<FIG_TOC.length;i++){
+      if(visible[FIG_TOC[i].id]){activeId=FIG_TOC[i].id;break;}
+    }
+    if(!activeId){
+      for(var j=0;j<figs.length;j++){
+        if(figs[j].getBoundingClientRect().top<=topOffset+40)activeId=figs[j].getAttribute("data-fig-id");
+      }
+    }
+    if(activeId)setActiveFigChip(activeId,true);
+  },{rootMargin:"-"+topOffset+"px 0px -35% 0px",threshold:[0,0.1,0.25,0.5]});
+  figs.forEach(function(f){figObserver.observe(f);});
+}
 function render(scrollTop){
+  if(figObserver){figObserver.disconnect();figObserver=null;}
   var v=state.view,html="";
   if(v.kind==="home")html=homeHTML();
   else if(v.kind==="subject")html=subjectHTML(v.subject);
@@ -1150,6 +1288,7 @@ function render(scrollTop){
   }).join("");
   var y=window.scrollY;
   document.getElementById("app").innerHTML=html;
+  syncStickyMetrics();
   if(typeof scrollTop==="number")window.scrollTo(0,scrollTop);
   else if(scrollTop)window.scrollTo(0,0);else window.scrollTo(0,y);
   var input=document.getElementById("searchInput");
@@ -1162,6 +1301,14 @@ function render(scrollTop){
       if(again){again.focus();try{again.setSelectionRange(pos,pos);}catch(e){}}
     });
   }
+  var subjSel=document.getElementById("testSubjectSelect");
+  if(subjSel){
+    subjSel.addEventListener("change",function(){
+      state.testSubject=subjSel.value;
+      render(true);
+    });
+  }
+  if(v.kind==="figures")setupFigObserver();
 }
 
 /* ---------- 拡大モーダル ---------- */
@@ -1275,7 +1422,7 @@ document.addEventListener("keydown",function(e){
 document.addEventListener("click",function(e){
   var el=e.target.closest("[data-theme-pref],[data-back],[data-go],[data-page],[data-subject],[data-check],[data-reveal],[data-hide],"
     +"[data-toggle-hide],[data-zoom],[data-filter],[data-random],[data-latest],[data-clear-search],"
-    +"[data-reset-ask]");
+    +"[data-reset-ask],[data-fig-jump]");
   if(!el)return;
   if(el.hasAttribute("data-theme-pref")){setTheme(el.getAttribute("data-theme-pref"));return;}
   if(el.hasAttribute("data-back")){goBack();return;}
@@ -1298,7 +1445,23 @@ document.addEventListener("click",function(e){
   }
   if(el.hasAttribute("data-clear-search")){state.query="";render(false);return;}
   if(el.hasAttribute("data-reset-ask")){openResetPin();return;}
+  if(el.hasAttribute("data-fig-jump")){
+    var fid=el.getAttribute("data-fig-jump");
+    var target=document.getElementById("fig-card-"+fid);
+    if(target){
+      syncStickyMetrics();
+      figJumpLockUntil=Date.now()+450;
+      setActiveFigChip(fid,true);
+      try{target.scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"start"});}
+      catch(err){target.scrollIntoView(true);}
+    }
+    return;
+  }
 });
+window.addEventListener("resize",function(){
+  syncStickyMetrics();
+  if(state.view.kind==="figures")setupFigObserver();
+},{passive:true});
 try{history.replaceState({navIdx:0},"");}catch(e){}
 render(true);
 </script>
