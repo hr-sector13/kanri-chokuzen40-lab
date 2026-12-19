@@ -1099,6 +1099,12 @@ function latestRows(){var p=pageByNo(38);return p&&p.sections[0]?p.sections[0].r
 function latestDone(){return latestRows().filter(function(_,i){return checks("latest-"+i)>=1;}).length;}
 
 /* ---------- ホーム ---------- */
+function updateSearchResults(){
+  var box=document.getElementById("searchResults");
+  if(box)box.innerHTML=searchResultsHTML();
+  var clr=document.querySelector(".search .clear");
+  if(clr)clr.style.display=state.query?"":"none";
+}
 function searchResultsHTML(){
   var q=state.query.trim();
   if(q.length<2)return "";
@@ -1158,8 +1164,8 @@ function homeHTML(){
     +'<div class="wrap">'
     +'<label class="search"><span aria-hidden="true">🔍</span>'
     +'<input id="searchInput" type="search" aria-label="キーワード検索" placeholder="キーワード検索（例：握力、CKD）" value="'+esc(state.query)+'">'
-    +(state.query?'<button type="button" class="clear" data-clear-search aria-label="検索をクリア">✕</button>':"")
-    +"</label>"+searchResultsHTML()
+    +'<button type="button" class="clear" data-clear-search aria-label="検索をクリア"'+(state.query?"":' style="display:none"')+'>✕</button>'
+    +"</label>"+'<div id="searchResults">'+searchResultsHTML()+"</div>"
     +'<div class="grid2">'+tiles.map(function(t){
         return '<button type="button" class="tile" data-go="'+t.go+'"><span class="ic" style="color:color-mix(in srgb,'+t.c+' 55%,var(--ink))">'+t.ic
           +"</span><b>"+esc(t.label)+"</b><span>"+esc(t.sub)+"</span></button>";
@@ -1465,10 +1471,7 @@ function render(scrollTop){
   if(input){
     input.addEventListener("input",function(){
       state.query=input.value;
-      var pos=input.selectionStart;
-      render(false);
-      var again=document.getElementById("searchInput");
-      if(again){again.focus();try{again.setSelectionRange(pos,pos);}catch(e){}}
+      updateSearchResults();
     });
   }
   var subjSel=document.getElementById("testSubjectSelect");
@@ -1620,7 +1623,7 @@ document.addEventListener("click",function(e){
     saveTestGuideOpen(state.testGuideOpen);
     render(false);return;
   }
-  if(el.hasAttribute("data-clear-search")){state.query="";render(false);return;}
+  if(el.hasAttribute("data-clear-search")){state.query="";var inp=document.getElementById("searchInput");if(inp){inp.value="";inp.focus();}updateSearchResults();return;}
   if(el.hasAttribute("data-reset-ask")){openResetPin();return;}
   if(el.hasAttribute("data-fig-jump")){
     var fid=el.getAttribute("data-fig-jump");
