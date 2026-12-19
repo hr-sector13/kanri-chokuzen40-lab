@@ -1,0 +1,31 @@
+{
+  "name": "管理栄養士 直前対策 完全攻略40",
+  "short_name": "直前40",
+  "description": "管理栄養士 直前対策 比較・横断＆ひっかけ完全攻略40の学習アプリ",
+  "lang": "ja",
+  "display": "standalone",
+  "scope": "./",
+  "start_url": "./",
+  "theme_color": "#0D213F",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
