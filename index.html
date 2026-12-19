@@ -42,8 +42,9 @@ html[data-theme="dark"] figure.fig,html[data-theme="dark"] .zoom-sheet{
   color:#1a2429;
 }
 html[data-theme="dark"] .next-btn,html[data-theme="dark"] .pager button.next,
-html[data-theme="dark"] .zoom-btn,html[data-theme="dark"] .empty button,
+html[data-theme="dark"] .zoom-btn,html[data-theme="dark"] .fig-zoom-mini,html[data-theme="dark"] .empty button,
 html[data-theme="dark"] .reveal,html[data-theme="dark"] .toggle.on{background:var(--navy2)}
+html[data-theme="dark"] .fig-zoom-mini{border-color:var(--navy2)}
 html[data-theme="dark"] .pager button.next{border-color:var(--navy2)}
 html[data-theme="dark"] .pager button.next .pager-kicker{color:var(--gold)}
 html[data-theme="dark"] .checks button.on,html[data-theme="dark"] .latest-check.on{color:#0a2415}
@@ -93,6 +94,14 @@ p,li,.trap-body,.cells,.cap,.fig-note,.lead,.oldnew p,.hero .sub,.foot p{text-wr
 .backbar button{width:44px;height:44px;flex:none;border-radius:99px;background:rgba(255,255,255,.1);font-size:22px;color:#fff}
 .backbar h1{font-size:16.5px;margin:0;line-height:1.45}
 .backbar p{margin:0;font-size:12px;line-height:1.5;color:#b9c6d6}
+/* 科目ページ詳細ヘッダー：1行省略＋右端〇/40バッジ＋最下端2px進捗ライン */
+.backbar.backbar-page{border-bottom:0;padding-bottom:10px}
+.backbar.backbar-page .grow{min-width:0}
+.backbar.backbar-page h1{font-size:15.5px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-wrap:nowrap}
+.page-no-badge{flex:none;font-size:12px;font-weight:800;line-height:1.4;color:var(--gold-bright);
+  background:rgba(255,255,255,.1);border:1px solid rgba(194,163,85,.45);border-radius:99px;padding:3px 9px;white-space:nowrap}
+.page-progress-track{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.16);overflow:hidden;pointer-events:none}
+.page-progress-track>i{display:block;height:100%;background:var(--gold-bright)}
 .wrap{padding:16px}
 @media(min-width:640px){.hero img{width:144px}.hero h1{font-size:31px}}
 /* search */
@@ -101,6 +110,11 @@ p,li,.trap-body,.cells,.cap,.fig-note,.lead,.oldnew p,.hero .sub,.foot p{text-wr
 .search .clear{width:40px;color:var(--dim);font-size:18px}
 .search input::-webkit-search-cancel-button{display:none}
 .results{margin-top:8px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.results-head{padding:9px 14px;font-size:12.5px;font-weight:700;color:var(--dim);
+  background:var(--surface2);border-bottom:1px solid var(--line);line-height:1.5}
+.results-empty{padding:14px}
+.results-empty .none{padding:0;color:var(--ink);font-size:14px;font-weight:700;margin:0;line-height:1.6}
+.results-empty .none-sub{margin:6px 0 0;color:var(--dim);font-size:13px;line-height:1.7}
 .results button{display:flex;width:100%;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
 .results button:last-child{border-bottom:0}
 .results .none{padding:14px;color:var(--dim);font-size:14px;margin:0}
@@ -194,7 +208,14 @@ section.block>h2 .newmark{background:rgba(255,255,255,.25)}
   .tbl .cells{padding:12px 14px}
 }
 /* traps */
-.trapbox{margin-top:26px;border:2px solid var(--trap-line);background:var(--wrong-bg);border-radius:16px;padding:14px}
+/* 科目ページ冒頭の鉄板ひっかけ1行アンカーリンク */
+.trap-jump{display:flex;align-items:center;gap:6px;width:100%;min-height:44px;margin-top:12px;padding:8px 14px;
+  border-radius:10px;border:1px solid var(--trap-line);background:var(--wrong-bg);color:var(--wrong);
+  font-size:13.5px;font-weight:700;line-height:1.45;text-decoration:none;
+  transition:background-color 150ms ease-out,border-color 150ms ease-out}
+.trap-jump:active{border-color:var(--wrong)}
+.trapbox{margin-top:26px;border:2px solid var(--trap-line);background:var(--wrong-bg);border-radius:16px;padding:14px;
+  scroll-margin-top:calc(var(--sticky-top,62px) + 12px)}
 .trapbox-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .trapbox-head h2{flex:1;margin:0;font-size:17px;color:var(--wrong);font-family:inherit;font-weight:800}
 /* 核心を隠して即答トグル：見た目高さ38px＋擬似要素でタップ領域44px相当（色分けは既存維持） */
@@ -255,11 +276,23 @@ button.ans-box.ans-masked .lbl{margin-right:0}
 /* figures */
 figure.fig{margin:18px 0 0;background:var(--plate);border:1px solid var(--line);border-radius:14px;padding:16px 14px;box-shadow:0 1px 3px rgba(11,45,57,.06)}
 figure.fig[data-fig-id]{scroll-margin-top:calc(var(--sticky-top,62px) + var(--toc-h,60px) + 12px)}
-figure.fig figcaption{font-weight:800;font-size:15.5px;line-height:1.55;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+figure.fig figcaption{font-weight:800;font-size:15.5px;line-height:1.55;margin-bottom:12px;display:flex;flex-wrap:nowrap;gap:8px;align-items:flex-start;justify-content:space-between}
+figure.fig .fig-head-main{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+/* 図解ヘッダー右上「拡大」ボタン：表示高さ36px・擬似要素でタップ領域44px相当を確保 */
+.fig-zoom-mini{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  height:36px;min-height:36px;padding:0 11px;border-radius:9px;background:var(--navy);color:#fff;
+  border:1px solid var(--navy);font-size:12.5px;font-weight:700;white-space:nowrap;
+  transition:background-color 150ms ease-out,border-color 150ms ease-out}
+.fig-zoom-mini::after{content:"";position:absolute;left:-4px;right:-4px;top:-4px;bottom:-4px}
+.fig-zoom-mini:active{border-color:var(--gold-bright)}
 figure.fig .where{background:#00838f;color:#fff;font-size:12px;border-radius:5px;padding:2px 8px;white-space:nowrap;flex:none}
 figure.fig img{width:100%;display:block;background:#fff;border:1px solid var(--line);border-radius:8px}
 figure.fig .cap{font-size:14px;line-height:1.9;margin:12px 0 0}
 figure.fig img[data-zoom]{cursor:zoom-in}
+.fig-scroll-hint{margin:0 0 6px;font-size:11.5px;color:var(--dim);text-align:center;line-height:1.5}
+.fig-scroll-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+#zoomSheet .fig-scroll-hint{display:none}
+#zoomSheet .fig-scroll-wrap{overflow-x:visible;padding-bottom:0}
 .zoom-btn{margin-top:12px;display:inline-flex;align-items:center;gap:6px;min-height:44px;background:var(--navy);color:#fff;
   font-weight:700;border-radius:10px;padding:0 16px}
 .fig-note{font-size:14.5px;line-height:1.95;margin:14px 0 0}
@@ -370,6 +403,11 @@ figure.fig img[data-zoom]{cursor:zoom-in}
   .ckd-cell{font-size:12px}
   .ckd-head b{font-size:13px}
 }
+.fig-scroll-wrap .ckd-grid{min-width:480px;grid-template-columns:84px repeat(3,minmax(0,1fr));gap:6px;cursor:zoom-in}
+.fig-scroll-wrap .ckd-grid>div{padding:9px 7px}
+.fig-scroll-wrap .ckd-cell{font-size:13px}
+.fig-scroll-wrap .ckd-head b{font-size:14px}
+#zoomSheet .fig-scroll-wrap .ckd-grid{min-width:0;cursor:default}
 .ckd-notes{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px}
 .ckd-notes li{font-size:13.5px;line-height:1.85;padding-left:16px;position:relative}
 .ckd-notes li::before{content:"・";position:absolute;left:0;font-weight:800;color:var(--gold)}
@@ -384,7 +422,7 @@ figure.fig img[data-zoom]{cursor:zoom-in}
 .ncp-step .grow>span{font-size:13px;color:var(--dim);line-height:1.7;display:block}
 .ncp-arrow{text-align:center;font-size:17px;font-weight:800;color:var(--navy);line-height:1.45}
 .ncp-loop{margin-top:12px;background:var(--surface2);border-radius:9px;padding:11px 14px;font-size:14px;line-height:1.85;text-align:center}
-/* sticky control bars (即答テスト・重要図解目次) */
+/* sticky control bars (即答テスト・重要図解目次・最新改定) */
 .sticky-bar{position:sticky;top:var(--sticky-top,62px);z-index:25;background:var(--bg);border-bottom:1px solid var(--line)}
 .test-bar{padding:8px 12px}
 /* test filters */
@@ -413,17 +451,36 @@ html[data-theme="dark"] .filters button.on{background:var(--navy2);border-color:
   transition:background-color 150ms ease-out,border-color 150ms ease-out,color 150ms ease-out}
 .fig-chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
 html[data-theme="dark"] .fig-chip.active{background:var(--navy2);color:#fff;border-color:var(--gold)}
+/* 即答テスト上部の使い方説明折りたたみトグル */
+.guide-box{margin:0 0 10px}
+.guide-toggle{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:10px;
+  background:var(--paper);border:1px solid var(--line);color:var(--dim);font-size:13px;font-weight:700;
+  transition:background-color 150ms ease-out,border-color 150ms ease-out,color 150ms ease-out}
+.guide-toggle[aria-expanded="true"]{color:var(--ink);border-color:var(--gold)}
+.guide-toggle .caret{display:inline-block;transition:transform 150ms ease-out}
+.guide-toggle[aria-expanded="true"] .caret{transform:rotate(180deg)}
+.guide-body{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--paper);border:1px solid var(--line)}
 .lead{font-size:14px;line-height:1.8;color:var(--dim);margin:14px 0 0}
 .empty{margin-top:24px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px 18px;text-align:center}
 .empty b{font-size:17px}
 .empty p{color:var(--dim);font-size:14px}
 .empty button{min-height:50px;background:var(--navy);color:#fff;font-weight:700;border-radius:12px;padding:0 20px;margin-top:8px}
 /* latest */
+/* 最新改定14項目：ヘッダー直下スティッキー進捗＆未確認のみ絞り込みバー */
+.latest-bar{padding:8px 12px}
+.latest-bar-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.latest-prog{font-size:13.5px;font-weight:700;color:var(--ink);white-space:nowrap}
+.latest-prog b{font-size:17px;color:var(--gold)}
+.latest-filter{min-height:44px;height:auto;padding:0 12px;white-space:nowrap}
+.latest-filter::after{display:none}
+html[data-theme="dark"] .latest-filter.on{background:var(--navy2);border-color:var(--gold)}
+.latest-bar .bar{margin:7px 0 0;height:7px}
 .latest-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 14px;margin-top:12px;box-shadow:0 1px 3px rgba(11,45,57,.06)}
 .latest-card.done{background:var(--right-bg);border-color:rgba(30,122,60,.4)}
 .latest-flex{display:flex;gap:12px;align-items:center}
-.latest-check{flex:none;width:46px;height:46px;border:2px solid var(--gold-bright);border-radius:10px;background:var(--paper);
-  font-weight:800;color:var(--dim);font-size:15px}
+.latest-check{flex:none;width:46px;height:46px;min-width:46px;min-height:46px;border:2px solid var(--gold-bright);border-radius:10px;background:var(--paper);
+  font-weight:800;color:var(--dim);font-size:15px;
+  transition:background-color 150ms ease-out,border-color 150ms ease-out,color 150ms ease-out}
 .latest-check.on{background:var(--right);border-color:var(--right);color:#fff;font-size:20px}
 .latest-card h2{flex:1;min-width:0;margin:0;font-size:16.5px;font-family:inherit;font-weight:800;line-height:1.65}
 .oldnew{display:grid;gap:9px;margin-top:13px}
@@ -484,7 +541,7 @@ nav.bottom button.active::before{opacity:1}
 .zoom-hint{text-align:center;color:#b9c6d6;font-size:12px;padding:0 12px 10px;margin:0;background:#051218}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){
-  .bar>i,.toggle,.pager button,.ans-box,.reveal,.hide-again,.checks button,.filters button,.subj-select,.fig-chip,.cheat-tab,nav.bottom button,nav.bottom button::before{transition:none!important}
+  .bar>i,.toggle,.pager button,.ans-box,.reveal,.hide-again,.checks button,.filters button,.subj-select,.fig-chip,.cheat-tab,.fig-zoom-mini,.trap-jump,.guide-toggle,.guide-toggle .caret,.latest-check,nav.bottom button,nav.bottom button::before{transition:none!important}
 }
 </style>
 <style id="install-style">
@@ -818,13 +875,14 @@ function figCKD(){
       return "<li><b>"+l[0]+'</b><span><span class="nb">アルブミン/Cr比</span> <span class="nb">'+l[1]
         +'</span>／<span class="nb">たんぱく質/Cr比</span> <span class="nb">'+l[2]+"</span></span></li>";
     }).join("")+"</ul>"
-  +'<div class="ckd-grid">'
+  +'<p class="fig-scroll-hint">← 横にスクロール・タップで拡大 →</p>'
+  +'<div class="fig-scroll-wrap" data-zoom="fig3"><div class="ckd-grid">'
   +heads.map(function(h){return '<div class="ckd-head"><b>'+h[0]+"</b><span>"+h[1]+"</span></div>";}).join("")
   +rows.map(function(r){
       return '<div class="ckd-g"><b>'+r[0]+'</b><span class="range">'+r[1]+"</span><span>"+r[2]+"</span></div>"
         +r[3].map(function(c){return '<div class="ckd-cell '+c+'">'+label[c]+"</div>";}).join("");
     }).join("")
-  +"</div>"
+  +"</div></div>"
   +'<ul class="ckd-notes"><li>濃淡と色名・リスク名を併記（白黒印刷でも区別できる）。</li>'
   +'<li>右下ほど死亡・末期腎不全・心血管死のリスクが高い。</li>'
   +'<li>G1・G2はeGFRだけではCKDにならない。腎障害の所見（アルブミン尿など）が必要。</li></ul>'
@@ -876,7 +934,10 @@ function figBody(def){
 }
 function figureHTML(def,capOverride){
   var cap=capOverride||def.cap;
-  return '<figure class="fig" id="fig-card-'+def.id+'" data-fig-id="'+def.id+'"><figcaption>'+esc(def.name)+'<span class="where">'+esc(def.where)+"</span></figcaption>"
+  return '<figure class="fig" id="fig-card-'+def.id+'" data-fig-id="'+def.id+'"><figcaption>'
+    +'<span class="fig-head-main">'+esc(def.name)+'<span class="where">'+esc(def.where)+"</span></span>"
+    +'<button type="button" class="fig-zoom-mini" data-zoom="'+def.id+'" aria-label="'+esc(def.name)+'を拡大表示">拡大</button>'
+    +"</figcaption>"
     +figBody(def)
     +(cap?'<p class="cap">'+rich(cap)+"</p>":"")
     +'<button type="button" class="zoom-btn" data-zoom="'+def.id+'">🔍 拡大して見る</button></figure>';
@@ -922,7 +983,7 @@ function trapHTML(t,hideCore,showSource){
 }
 function trapBoxHTML(traps){
   if(!traps.length)return "";
-  return '<section class="trapbox"><div class="trapbox-head"><h2>過去問の鉄板ひっかけ □□□</h2>'
+  return '<section class="trapbox" id="page-traps"><div class="trapbox-head"><h2>過去問の鉄板ひっかけ □□□</h2>'
     +'<button type="button" class="toggle'+(state.hideCore?" on":"")+'" data-toggle-hide aria-pressed="'+state.hideCore+'">'
     +(state.hideCore?"🙈 核心を隠し中":"👁 核心を隠して即答")+"</button></div>"
     +'<ul class="traps">'+traps.map(function(t){return trapHTML(t,state.hideCore,false);}).join("")+"</ul></section>";
@@ -931,8 +992,10 @@ function sectionHTML(sec,color){
   var figId={"@A":"figA","@B":"figB","@C":"figC"}[sec.title];
   if(figId){
     var def=figById(figId);
-    return '<figure class="fig" style="border:2px solid '+color+'"><figcaption style="color:color-mix(in srgb,'+color+' 70%,#1a2429)">図解 '+esc(def.name)
-      +'<span class="where">'+esc(def.where)+"</span></figcaption>"+figBody(def)
+    return '<figure class="fig" style="border:2px solid '+color+'"><figcaption style="color:color-mix(in srgb,'+color+' 70%,#1a2429)">'
+      +'<span class="fig-head-main">図解 '+esc(def.name)+'<span class="where">'+esc(def.where)+"</span></span>"
+      +'<button type="button" class="fig-zoom-mini" data-zoom="'+def.id+'" aria-label="'+esc(def.name)+'を拡大表示">拡大</button>'
+      +"</figcaption>"+figBody(def)
       +'<button type="button" class="zoom-btn" data-zoom="'+def.id+'">🔍 拡大して見る</button></figure>';
   }
   var rows=sec.rows.map(function(cells){
@@ -947,6 +1010,13 @@ function sectionHTML(sec,color){
 function backBarHTML(title,sub){
   return '<div class="backbar"><button type="button" data-back aria-label="前の画面へ戻る">‹</button>'
     +'<div class="grow"><h1>'+esc(title)+"</h1>"+(sub?"<p>"+esc(sub)+"</p>":"")+"</div></div>";
+}
+function pageBackBarHTML(page){
+  var pct=Math.max(0,Math.min(100,page.pno/40*100));
+  return '<div class="backbar backbar-page"><button type="button" data-back aria-label="前の画面へ戻る">‹</button>'
+    +'<div class="grow"><h1>P'+page.pno+" "+esc(page.title)+"</h1></div>"
+    +'<span class="page-no-badge" aria-label="全40ページ中'+page.pno+'ページ目">'+page.pno+"/40</span>"
+    +'<span class="page-progress-track" aria-hidden="true"><i style="width:'+pct+'%"></i></span></div>';
 }
 
 /* ---------- テーマ（端末に合わせる／ライト／ダーク） ---------- */
@@ -970,7 +1040,16 @@ try{
 applyTheme();
 
 /* ---------- 状態 ---------- */
-var state={view:{kind:"home"},hideCore:false,query:"",filter:"todo",random:false,seed:1,testSubject:""};
+/* 即答テストの使い方説明の開閉状態（進捗記録とは独立したUI設定キー） */
+var TEST_GUIDE_KEY="kanri-chokuzen40-test-guide-open";
+function loadTestGuideOpen(){
+  try{return localStorage.getItem(TEST_GUIDE_KEY)==="1";}catch(e){return false;}
+}
+function saveTestGuideOpen(open){
+  try{localStorage.setItem(TEST_GUIDE_KEY,open?"1":"0");}catch(e){}
+}
+var state={view:{kind:"home"},hideCore:false,query:"",filter:"todo",random:false,seed:1,testSubject:"",
+  latestUncheckedOnly:false,testGuideOpen:loadTestGuideOpen()};
 /* 戻る操作：前の画面・スクロール位置（押した項目の場所）へ戻る */
 var navStack=[{view:{kind:"home"},y:0}],navIdx=0;
 function sameView(a,b){return a.kind===b.kind&&a.pno===b.pno&&a.subject===b.subject;}
@@ -1023,14 +1102,21 @@ function latestDone(){return latestRows().filter(function(_,i){return checks("la
 function searchResultsHTML(){
   var q=state.query.trim();
   if(q.length<2)return "";
-  var hits=PAGES.filter(function(p){
+  var allHits=PAGES.filter(function(p){
     return p.title.indexOf(q)>=0||p.subject.indexOf(q)>=0
       ||p.sections.some(function(s){return s.title.indexOf(q)>=0
         ||s.rows.some(function(r){return r.some(function(c){return c.indexOf(q)>=0;});});})
       ||p.traps.some(function(t){return t.indexOf(q)>=0;});
-  }).slice(0,12);
-  if(!hits.length)return '<div class="results"><p class="none">「'+esc(q)+'」を含むページはありません。</p></div>';
-  return '<div class="results">'+hits.map(function(p){
+  });
+  var hits=allHits.slice(0,12);
+  var head='<div class="results-head" aria-live="polite">「'+esc(q)+'」の検索結果：'+allHits.length+'件'
+    +(allHits.length>hits.length?"（上位"+hits.length+"件を表示）":"")+"</div>";
+  if(!allHits.length){
+    return '<div class="results">'+head
+      +'<div class="results-empty"><p class="none">「'+esc(q)+'」を含むページはありません。</p>'
+      +'<p class="none-sub">表記を変えるか、短いキーワード（例：握力、CKD、食塩）でお試しください。</p></div></div>';
+  }
+  return '<div class="results">'+head+hits.map(function(p){
     return '<button type="button" data-page="'+p.pno+'"><span class="pchip" style="background:'+subjColor(p.subject)+'">P'+p.pno
       +'</span><span class="grow"><span class="t">'+esc(p.title)+'</span><span class="s">'+esc(p.subject)
       +'</span></span><span class="chev">›</span></button>';
@@ -1124,10 +1210,11 @@ function pageHTML(pno){
     var def=null;FIGURES.forEach(function(d){if(d.name===f.name)def=d;});
     return def?figureHTML(def,f.cap):"";
   }).join("");
-  return backBarHTML("P"+page.pno+" "+page.title,page.subject)
+  return pageBackBarHTML(page)
     +'<div class="wrap"><div class="meta"><span class="pill" style="background:'+c+'">'+esc(page.subject)+"</span>"
     +'<span class="pageno">'+page.pno+" / 40ページ</span>"
     +(page.crosslink?'<span class="pill cross">'+rich(page.crosslink)+"</span>":"")+"</div>"
+    +(traps.length?'<a href="#page-traps" class="trap-jump" data-trap-jump>↓ このページの鉄板ひっかけ（'+traps.length+"問）へ</a>":"")
     +figs
     +page.sections.map(function(sec){return sectionHTML(sec,c);}).join("")
     +trapBoxHTML(traps)
@@ -1178,7 +1265,12 @@ function testHTML(){
     +'<div class="test-subbar"><select id="testSubjectSelect" class="subj-select" aria-label="科目ジャンプ">'+subjOpts+"</select>"
     +'<span class="test-count">表示'+list.length+"件｜完走"+done+"/"+ALL_TRAPS.length+"</span></div></div>"
     +'<div class="wrap" style="padding-top:10px">'
+    +'<div class="guide-box">'
+    +'<button type="button" class="guide-toggle" data-toggle-guide aria-expanded="'+(state.testGuideOpen?"true":"false")+'" aria-controls="testGuideBody">'
+    +'？ 3周チェックの使い方を見る <span class="caret" aria-hidden="true">▾</span></button>'
+    +'<div class="guide-body" id="testGuideBody"'+(state.testGuideOpen?"":" hidden")+'>'
     +'<p class="lead" style="margin-top:0">×の文を読んで「正」を即答できたら、核心を開いて照合し、□にチェック。1周目は全行、2周目は空欄だけ、3周目は直前に高速で。</p>'
+    +"</div></div>"
     +(list.length===0
       ? '<div class="empty"><b>'+(state.filter==="todo"&&!state.testSubject?"全件3周完走。本番OK。":"該当するひっかけはありません。")
         +"</b><p>最新改定14項目と境界値も最終確認を。</p>"
@@ -1189,21 +1281,32 @@ function testHTML(){
 function latestHTML(){
   var rows=latestRows(),done=latestDone();
   var traps=ALL_TRAPS.filter(function(t){return t.pno===38;});
-  var cards=rows.map(function(cells,i){
+  var cards=[];
+  rows.forEach(function(cells,i){
     var checked=checks("latest-"+i)>=1;
+    if(state.latestUncheckedOnly&&checked)return;
     var name=(cells[0]||"").replace(/^□\s*/,"");
     var old=(cells[1]||"").replace(/^旧：/,""),cur=(cells[2]||"").replace(/^現行：/,"");
-    return '<div class="latest-card'+(checked?" done":"")+'"><div class="latest-flex">'
+    cards.push('<div class="latest-card'+(checked?" done":"")+'"><div class="latest-flex">'
       +'<button type="button" class="latest-check'+(checked?" on":"")+'" data-latest="'+i+'" aria-pressed="'+checked+'" '
       +'aria-label="'+esc(name.replace(/[□〔新:〕]/g,""))+'を確認済みにする">'+(checked?"✓":(i+1))+"</button>"
       +"<h2>"+rich(name)+'</h2></div><div class="oldnew">'
       +'<p class="old"><span class="tag">旧（×の作り方）</span>'+rich(old)+"</p>"
-      +'<p class="cur"><span class="tag">現行（正）</span>'+rich(cur)+"</p></div></div>";
-  }).join("");
+      +'<p class="cur"><span class="tag">現行（正）</span>'+rich(cur)+"</p></div></div>");
+  });
+  var cardsHTML=cards.length
+    ? cards.join("")
+    : '<div class="empty"><b>全14件 確認済みです。</b><p>すべての最新改定項目を確認できました。</p>'
+      +'<button type="button" data-latest-filter>全14件を表示する</button></div>';
+  var stickyBar='<div class="sticky-bar latest-bar">'
+    +'<div class="latest-bar-row"><span class="latest-prog"><b>'+done+'</b> / 14件 確認済み</span>'
+    +'<button type="button" class="toggle latest-filter'+(state.latestUncheckedOnly?" on":"")+'" data-latest-filter aria-pressed="'+state.latestUncheckedOnly+'">未確認のみ</button></div>'
+    +barHTML(done,14,"#b8860b",true)+"</div>";
   return backBarHTML("最新改定ピンポイント比較表","P38・"+done+"/14件 確認済み")
-    +'<div class="wrap">'+barHTML(done,14,"#b8860b",true)
-    +'<p class="lead" style="margin-top:2px">旧基準トラップの最優先確認箇所。旧｜現行を声に出して、確認できたらチェック。</p>'
-    +cards+trapBoxHTML(traps)
+    +stickyBar
+    +'<div class="wrap" style="padding-top:10px">'
+    +'<p class="lead" style="margin-top:0">旧基準トラップの最優先確認箇所。旧｜現行を声に出して、確認できたらチェック。</p>'
+    +cardsHTML+trapBoxHTML(traps)
     +'<button type="button" class="next-btn" data-go="boundary">次へ：境界値一覧（P39） ›</button></div>';
 }
 function cheatHTML(){
@@ -1489,8 +1592,8 @@ document.addEventListener("keydown",function(e){
 /* ---------- イベント ---------- */
 document.addEventListener("click",function(e){
   var el=e.target.closest("[data-theme-pref],[data-back],[data-go],[data-page],[data-subject],[data-check],[data-reveal],[data-hide],"
-    +"[data-toggle-hide],[data-zoom],[data-filter],[data-random],[data-latest],[data-clear-search],"
-    +"[data-reset-ask],[data-fig-jump],[data-cheat-jump]");
+    +"[data-toggle-hide],[data-zoom],[data-filter],[data-random],[data-latest],[data-latest-filter],[data-clear-search],"
+    +"[data-reset-ask],[data-fig-jump],[data-cheat-jump],[data-trap-jump],[data-toggle-guide]");
   if(!el)return;
   if(el.hasAttribute("data-theme-pref")){setTheme(el.getAttribute("data-theme-pref"));return;}
   if(el.hasAttribute("data-back")){goBack();return;}
@@ -1510,6 +1613,12 @@ document.addEventListener("click",function(e){
   if(el.hasAttribute("data-latest")){
     var i=el.getAttribute("data-latest");
     setCheck("latest-"+i,checks("latest-"+i)>=1?0:1);return;
+  }
+  if(el.hasAttribute("data-latest-filter")){state.latestUncheckedOnly=!state.latestUncheckedOnly;render(false);return;}
+  if(el.hasAttribute("data-toggle-guide")){
+    state.testGuideOpen=!state.testGuideOpen;
+    saveTestGuideOpen(state.testGuideOpen);
+    render(false);return;
   }
   if(el.hasAttribute("data-clear-search")){state.query="";render(false);return;}
   if(el.hasAttribute("data-reset-ask")){openResetPin();return;}
@@ -1534,6 +1643,16 @@ document.addEventListener("click",function(e){
       setActiveCheatTab(cid);
       try{ctarget.scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"start"});}
       catch(err){ctarget.scrollIntoView(true);}
+    }
+    return;
+  }
+  if(el.hasAttribute("data-trap-jump")){
+    e.preventDefault();
+    var trapSec=document.getElementById("page-traps");
+    if(trapSec){
+      syncStickyMetrics();
+      try{trapSec.scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"start"});}
+      catch(err){trapSec.scrollIntoView(true);}
     }
     return;
   }
